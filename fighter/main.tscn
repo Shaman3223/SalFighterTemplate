@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://d21bincv7dwre"]
+
+[ext_resource type="Script" uid="uid://dftffblgn8ac5" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bbw3qb86vue1x" path="res://Character.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://l0s35mlfisat" path="res://Frames/FrameData.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bt0ofh0ung617" path="res://Frames/FrameSequence.gd" id="3_1bvp3"]
+
+[sub_resource type="Resource" id="Resource_q6kpc"]
+script = ExtResource("2_h2yge")
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_qc4lm"]
+script = ExtResource("2_h2yge")
+frameNumber = 8
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_6jmb3"]
+script = ExtResource("2_h2yge")
+frameType = 1
+frameNumber = 13
+damage = 10.0
+stun = 2
+pushbackPower = Vector2(3, 5)
+myHurtBoxPosition = Vector2(-30, 0)
+hitBoxesNeeded = 1
+myHitBoxPosition = Array[Vector2]([Vector2(80, 20)])
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_cshcr"]
+script = ExtResource("2_h2yge")
+frameType = 2
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_lquwl"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotKnee"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_q6kpc"), SubResource("Resource_qc4lm"), SubResource("Resource_6jmb3"), SubResource("Resource_cshcr")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="Resource" id="Resource_7mycd"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_jrx67"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_7uytp"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_c3e4n"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_272bh"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotIdle"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_7mycd"), SubResource("Resource_jrx67"), SubResource("Resource_7uytp"), SubResource("Resource_c3e4n")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="Resource" id="Resource_5vw27"]
+script = ExtResource("2_h2yge")
+frameType = 5
+frameNumber = 4
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_kek77"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_4c57u"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+script = ExtResource("2_h2yge")
+frameType = 4
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotIdle"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_5vw27"), SubResource("Resource_kek77"), SubResource("Resource_4c57u"), SubResource("Resource_efxa6")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="Resource" id="Resource_ycdy4"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotKnee"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_q6kpc"), SubResource("Resource_qc4lm"), SubResource("Resource_6jmb3"), SubResource("Resource_cshcr")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="Resource" id="Resource_w48qg"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotIdle"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_7mycd"), SubResource("Resource_jrx67"), SubResource("Resource_7uytp"), SubResource("Resource_c3e4n")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="Resource" id="Resource_vivmo"]
+resource_local_to_scene = true
+script = ExtResource("3_1bvp3")
+sequenceName = "BotIdle"
+Frames = Array[ExtResource("2_h2yge")]([SubResource("Resource_5vw27"), SubResource("Resource_kek77"), SubResource("Resource_4c57u"), SubResource("Resource_efxa6")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eld5d"]
+size = Vector2(1042, 121)
+
+[node name="Main" type="Node2D" unique_id=828238777]
+script = ExtResource("1_1bvp3")
+
+[node name="CharacterBody2D" parent="." unique_id=1885085565 instance=ExtResource("1_ig7tw")]
+position = Vector2(273, 0)
+attackTwo = SubResource("Resource_lquwl")
+idleFrames = SubResource("Resource_272bh")
+stun = SubResource("Resource_dg77c")
+
+[node name="CharacterBody2D2" parent="." unique_id=1814901548 instance=ExtResource("1_ig7tw")]
+position = Vector2(584, 0)
+startsFlipped = true
+binds = {
+&"Down": "",
+&"Heavy_Attack": "",
+&"Jump": "",
+&"Left": "",
+&"Light_Attack": "",
+&"Right": "",
+&"Up": ""
+}
+attackTwo = SubResource("Resource_ycdy4")
+idleFrames = SubResource("Resource_w48qg")
+stun = SubResource("Resource_vivmo")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=747736217]
+position = Vector2(561, 496)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1131927762]
+position = Vector2(3, 23.5)
+shape = SubResource("RectangleShape2D_eld5d")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=826595938]
+position = Vector2(576, 328)

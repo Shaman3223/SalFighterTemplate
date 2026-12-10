@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FrameSequence" format=3 uid="uid://cw8qmnwrrgc13"]
+
+[ext_resource type="Script" uid="uid://l0s35mlfisat" path="res://Frames/FrameData.gd" id="1_c3e4n"]
+[ext_resource type="Script" uid="uid://bt0ofh0ung617" path="res://Frames/FrameSequence.gd" id="2_jrx67"]
+
+[sub_resource type="Resource" id="Resource_q6kpc"]
+script = ExtResource("1_c3e4n")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_jrx67"]
+script = ExtResource("1_c3e4n")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_7uytp"]
+script = ExtResource("1_c3e4n")
+frameType = 4
+frameNumber = 1
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_c3e4n"]
+script = ExtResource("1_c3e4n")
+frameType = 4
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_jrx67")
+sequenceName = "BotIdle"
+Frames = Array[ExtResource("1_c3e4n")]([SubResource("Resource_q6kpc"), SubResource("Resource_jrx67"), SubResource("Resource_7uytp"), SubResource("Resource_c3e4n")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"

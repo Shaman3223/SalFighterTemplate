@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FrameSequence" format=3 uid="uid://dwpac0mq56jxu"]
+
+[ext_resource type="Script" uid="uid://l0s35mlfisat" path="res://Frames/FrameData.gd" id="1_diqcq"]
+[ext_resource type="Script" uid="uid://bt0ofh0ung617" path="res://Frames/FrameSequence.gd" id="2_vr8hp"]
+
+[sub_resource type="Resource" id="Resource_diqcq"]
+script = ExtResource("1_diqcq")
+frameType = 5
+frameNumber = 5
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_vr8hp")
+sequenceName = "BotStun"
+Frames = Array[ExtResource("1_diqcq")]([SubResource("Resource_diqcq")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"

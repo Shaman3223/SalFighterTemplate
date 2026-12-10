@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bbw3qb86vue1x"]
+
+[ext_resource type="Script" uid="uid://3yyd0mj7a2lc" path="res://character_body_2d.gd" id="1_7ig0a"]
+[ext_resource type="Texture2D" uid="uid://dapav6tyqi6t6" path="res://sprite creator.png" id="2_7ig0a"]
+[ext_resource type="Resource" uid="uid://bhbmhyj50squk" path="res://Frames/BotKick.tres" id="2_cxxw8"]
+[ext_resource type="Script" uid="uid://b7j5gpqgsiky8" path="res://frame_data_manager.gd" id="2_lcuhw"]
+[ext_resource type="Script" uid="uid://l0s35mlfisat" path="res://Frames/FrameData.gd" id="3_atbvg"]
+[ext_resource type="Resource" uid="uid://xi78obdvmg3c" path="res://Frames/BotKnee.tres" id="3_e24yd"]
+[ext_resource type="Resource" uid="uid://cw8qmnwrrgc13" path="res://Frames/BotIdle.tres" id="4_5gddd"]
+[ext_resource type="Resource" uid="uid://dwpac0mq56jxu" path="res://Frames/BotStun.tres" id="5_o6gdn"]
+
+[sub_resource type="Resource" id="Resource_5gddd"]
+script = ExtResource("3_atbvg")
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_cxxw8"]
+script = ExtResource("3_atbvg")
+frameNumber = 3
+myHurtBoxPosition = Vector2(-3, 0)
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_atbvg"]
+script = ExtResource("3_atbvg")
+frameType = 2
+frameNumber = 4
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atbvg"]
+radius = 41.0
+height = 170.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atbvg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxxw8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e24yd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uhmxo"]
+radius = 41.0
+height = 170.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1885085565]
+script = ExtResource("1_7ig0a")
+attackOne = ExtResource("2_cxxw8")
+attackTwo = ExtResource("3_e24yd")
+idleFrames = ExtResource("4_5gddd")
+stun = ExtResource("5_o6gdn")
+
+[node name="FrameDataManager" type="Node" parent="." unique_id=996376867]
+script = ExtResource("2_lcuhw")
+frames = Array[ExtResource("3_atbvg")]([SubResource("Resource_5gddd"), SubResource("Resource_cxxw8"), SubResource("Resource_atbvg")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1541196702]
+shape = SubResource("CapsuleShape2D_atbvg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1000074403]
+position = Vector2(0, -25)
+texture = ExtResource("2_7ig0a")
+hframes = 6
+vframes = 3
+frame = 4
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=788018864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=136723695]
+shape = SubResource("RectangleShape2D_atbvg")
+debug_color = Color(0.9377468, 1.3957918e-05, 0.6287828, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox" unique_id=914267156]
+shape = SubResource("RectangleShape2D_cxxw8")
+disabled = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Hitbox" unique_id=300060132]
+shape = SubResource("RectangleShape2D_e24yd")
+disabled = true
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1228459238]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1988078761]
+shape = SubResource("CapsuleShape2D_uhmxo")
+debug_color = Color(9.1448425e-07, 0.6476285, 0.21429384, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=536066784]
+wait_time = 0.08
+autostart = true
+
+[connection signal="framesExecuted" from="FrameDataManager" to="." method="_on_frame_data_manager_frames_executed"]
+[connection signal="frame_changed" from="Sprite2D" to="." method="_on_sprite_2d_frame_changed"]
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="timeout" from="Timer" to="FrameDataManager" method="_on_timer_timeout"]

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FrameSequence" format=3 uid="uid://bhbmhyj50squk"]
+
+[ext_resource type="Script" uid="uid://l0s35mlfisat" path="res://Frames/FrameData.gd" id="1_0s4oa"]
+[ext_resource type="Script" uid="uid://bt0ofh0ung617" path="res://Frames/FrameSequence.gd" id="1_tblhh"]
+
+[sub_resource type="Resource" id="Resource_cshcr"]
+script = ExtResource("1_0s4oa")
+frameNumber = 3
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_dl5pp"]
+script = ExtResource("1_0s4oa")
+frameNumber = 4
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_yuixi"]
+script = ExtResource("1_0s4oa")
+frameNumber = 8
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_3kcik"]
+script = ExtResource("1_0s4oa")
+frameType = 1
+frameNumber = 10
+damage = 10.0
+stun = 3
+pushbackPower = Vector2(4, 2)
+hitBoxesNeeded = 1
+myHitBoxPosition = Array[Vector2]([Vector2(80, 20)])
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[sub_resource type="Resource" id="Resource_x0qh3"]
+script = ExtResource("1_0s4oa")
+frameType = 2
+frameNumber = 9
+metadata/_custom_type_script = "uid://l0s35mlfisat"
+
+[resource]
+script = ExtResource("1_tblhh")
+sequenceName = "BotKick"
+Frames = Array[ExtResource("1_0s4oa")]([SubResource("Resource_cshcr"), SubResource("Resource_dl5pp"), SubResource("Resource_yuixi"), SubResource("Resource_3kcik"), SubResource("Resource_x0qh3")])
+metadata/_custom_type_script = "uid://bt0ofh0ung617"
